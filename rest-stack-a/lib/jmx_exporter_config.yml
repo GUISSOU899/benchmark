@@ -1,0 +1,27 @@
+# Fichier : config/jmx_exporter_config.yml
+
+startDelaySeconds: 0
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+
+rules:
+  # 1. Métriques JVM (CPU, Heap, GC, Threads) - Obligatoire pour T3
+  - pattern: 'java.lang<type=(.+), name=(.+)><>(.+): (.+)'
+  - pattern: 'java.lang<type=MemoryPool, name=(.+)><>(Usage|PeakUsage) (init|committed|max|used):'
+    name: jvm_memory_pool_$2_$4
+    labels:
+      pool: "$1"
+
+  # 2. Métriques du Pool de Connexions HikariCP - Obligatoire pour T3 (Colonne Hikari actifs/max)
+  # Ce pattern cible les statistiques du pool de connexions (Active, Max, Min, Idle)
+  # Le nom exact du MBean peut varier, mais cette règle couvre la plupart des cas Hikari.
+  - pattern: 'com.zaxxer.hikari<type=Pool, name=(.+?)><>(ActiveConnections|MinConnections|MaxConnections|IdleConnections): (\d+)'
+    name: hikari_pool_$2
+    labels:
+      pool: "$1"
+    value: "$3"
+
+  # 3. Métriques Threading (pour T3 - Colonne Threads actifs)
+  - pattern: 'java.lang<type=Threading><>(PeakThreadCount|ThreadCount): (\d+)'
+    name: jvm_thread_$1
+    value: "$2"

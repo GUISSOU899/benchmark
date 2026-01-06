@@ -1,0 +1,30 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Java
+target/
+build/
+.gradle/
+out/
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs / env / OS
+*.log
+.env
+.DS_Store
+Thumbs.db
+
+# Data (si présent)
+data/
